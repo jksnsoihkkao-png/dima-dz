@@ -1,0 +1,337 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile with immutable DRAMA ID, YUAN wallet balance, account status, and last playback state",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dramaId": { "type": "string", "description": "Unique immutable customer ID e.g. DR-82519473" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "yuanBalance": { "type": "integer" },
+        "yuanSpent": { "type": "integer" },
+        "accountStatus": { "type": "string", "enum": ["active", "frozen"] },
+        "frozenReason": { "type": "string" },
+        "lastTxId": { "type": "string" },
+        "lastWatchedSeriesId": { "type": "string" },
+        "lastWatchedEpisodeId": { "type": "string" },
+        "lastWatchedPositionMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dramaId", "displayName", "email", "yuanBalance", "yuanSpent", "accountStatus", "lastWatchedPositionMs", "createdAt", "updatedAt"]
+    },
+    "DramaIdReservation": {
+      "title": "DramaIdReservation",
+      "description": "Unique permanent DR-XXXXXXXX reservation mapping customer ID to Firebase UID",
+      "type": "object",
+      "properties": {
+        "dramaId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dramaId", "userId", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Server-verified administrator allowlist record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global application settings managed by admin",
+      "type": "object",
+      "properties": {
+        "defaultEpisodePrice": { "type": "integer" },
+        "defaultHeartGoal": { "type": "integer" },
+        "firstPackageDzd": { "type": "integer" },
+        "firstPackageYuan": { "type": "integer" },
+        "maintenanceMode": { "type": "boolean" },
+        "baridiMobRip": { "type": "string" },
+        "ccpAccountNumber": { "type": "string" },
+        "ccpAccountHolder": { "type": "string" },
+        "paymentGatewayUrl": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["defaultEpisodePrice", "defaultHeartGoal", "firstPackageDzd", "firstPackageYuan", "maintenanceMode", "updatedAt"]
+    },
+    "TopUpPackageEntity": {
+      "title": "TopUpPackageEntity",
+      "description": "Admin-managed YUAN top-up package with DZD pricing",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "amountDzd": { "type": "integer" },
+        "yuanAmount": { "type": "integer" },
+        "coinUnits50Dzd": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "amountDzd", "yuanAmount", "coinUnits50Dzd", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Creator channel publishing drama series",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "seriesCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "description", "followersCount", "seriesCount", "status", "createdAt", "updatedAt"]
+    },
+    "ChannelFollower": {
+      "title": "ChannelFollower",
+      "description": "Unique follow record preventing duplicate follows",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "userId", "createdAt"]
+    },
+    "Series": {
+      "title": "Series",
+      "description": "Drama series published by a creator channel",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "promoImageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "viewsCount": { "type": "integer" },
+        "heartsCount": { "type": "integer" },
+        "heartGoal": { "type": "integer" },
+        "episodesCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["published", "draft", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "channelId", "channelName", "title", "description", "coverUrl", "category", "viewsCount", "heartsCount", "heartGoal", "episodesCount", "status", "createdAt", "updatedAt"]
+    },
+    "Episode": {
+      "title": "Episode",
+      "description": "Vertical video episode belonging to a series",
+      "type": "object",
+      "properties": {
+        "seriesId": { "type": "string" },
+        "seriesTitle": { "type": "string" },
+        "channelId": { "type": "string" },
+        "channelName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "episodeNumber": { "type": "integer" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "priceYuan": { "type": "integer" },
+        "free": { "type": "boolean" },
+        "viewsCount": { "type": "integer" },
+        "heartsCount": { "type": "integer" },
+        "durationSec": { "type": "integer" },
+        "videoQuality": { "type": "string" },
+        "status": { "type": "string", "enum": ["published", "draft", "hidden", "removed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seriesId", "seriesTitle", "channelId", "channelName", "ownerId", "episodeNumber", "title", "videoUrl", "priceYuan", "free", "viewsCount", "heartsCount", "durationSec", "status", "createdAt", "updatedAt"]
+    },
+    "HeartReaction": {
+      "title": "HeartReaction",
+      "description": "Unique heart reaction per user and content item",
+      "type": "object",
+      "properties": {
+        "targetId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["targetId", "userId", "createdAt"]
+    },
+    "Purchase": {
+      "title": "Purchase",
+      "description": "Immutable pay-per-view episode watch transaction record",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dramaId": { "type": "string" },
+        "episodeId": { "type": "string" },
+        "seriesId": { "type": "string" },
+        "episodeTitle": { "type": "string" },
+        "episodeNumber": { "type": "integer" },
+        "pricePaid": { "type": "integer" },
+        "balanceAfter": { "type": "integer" },
+        "referenceNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "episodeId", "seriesId", "episodeTitle", "episodeNumber", "pricePaid", "createdAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Immutable financial ledger record for YUAN top-ups, pay-per-view watch deductions, and admin compensations",
+      "type": "object",
+      "properties": {
+        "referenceNumber": { "type": "string" },
+        "userId": { "type": "string" },
+        "dramaId": { "type": "string" },
+        "type": { "type": "string", "enum": ["deduction", "topup", "compensation"] },
+        "amount": { "type": "integer" },
+        "balanceBefore": { "type": "integer" },
+        "balanceAfter": { "type": "integer" },
+        "episodeId": { "type": "string" },
+        "seriesId": { "type": "string" },
+        "episodeTitle": { "type": "string" },
+        "seriesTitle": { "type": "string" },
+        "episodeNumber": { "type": "integer" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceNumber", "userId", "dramaId", "type", "amount", "balanceBefore", "balanceAfter", "reason", "createdAt"]
+    },
+    "TopUpRequest": {
+      "title": "TopUpRequest",
+      "description": "YUAN currency top-up request linked to customer DRAMA ID requiring admin payment verification",
+      "type": "object",
+      "properties": {
+        "requestNumber": { "type": "string" },
+        "userId": { "type": "string" },
+        "dramaId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "userName": { "type": "string" },
+        "packageId": { "type": "string" },
+        "packageTitle": { "type": "string" },
+        "amountDzd": { "type": "integer" },
+        "yuanAmount": { "type": "integer" },
+        "paymentReference": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "receiptUrl": { "type": "string" },
+        "gatewayCheckoutId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "under_review", "awaiting_gateway", "approved", "rejected", "cancelled"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "userName", "packageId", "packageTitle", "amountDzd", "yuanAmount", "paymentReference", "paymentMethod", "status", "createdAt", "updatedAt"]
+    },
+    "SavedSeries": {
+      "title": "SavedSeries",
+      "description": "User bookmarked series in library",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "seriesId": { "type": "string" },
+        "seriesTitle": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "channelName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "seriesId", "seriesTitle", "coverUrl", "channelName", "createdAt"]
+    },
+    "WatchHistory": {
+      "title": "WatchHistory",
+      "description": "Watched episode and playback resume position",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "seriesId": { "type": "string" },
+        "seriesTitle": { "type": "string" },
+        "episodeId": { "type": "string" },
+        "episodeNumber": { "type": "integer" },
+        "episodeTitle": { "type": "string" },
+        "coverUrl": { "type": "string" },
+        "positionMs": { "type": "integer" },
+        "durationMs": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "seriesId", "seriesTitle", "episodeId", "episodeNumber", "episodeTitle", "coverUrl", "positionMs", "durationMs", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile, immutable DRAMA ID, account status, and protected YUAN balance"
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/Purchase" },
+      "description": "Pay-per-view episode watch transactions for the customer"
+    },
+    "/users/{userId}/saved_series/{seriesId}": {
+      "schema": { "$ref": "#/entities/SavedSeries" },
+      "description": "Saved series in user library"
+    },
+    "/users/{userId}/watch_history/{episodeId}": {
+      "schema": { "$ref": "#/entities/WatchHistory" },
+      "description": "Per-episode watch history and resume timestamp"
+    },
+    "/drama_ids/{dramaId}": {
+      "schema": { "$ref": "#/entities/DramaIdReservation" },
+      "description": "Unique permanent DR-XXXXXXXX reservation records"
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Server-side admin role allowlist"
+    },
+    "/app_config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global app configuration managed by admin"
+    },
+    "/topup_packages/{packageId}": {
+      "schema": { "$ref": "#/entities/TopUpPackageEntity" },
+      "description": "Admin-managed YUAN top-up packages"
+    },
+    "/channels/{channelId}": {
+      "schema": { "$ref": "#/entities/Channel" },
+      "description": "Creator channels"
+    },
+    "/channel_followers/{followId}": {
+      "schema": { "$ref": "#/entities/ChannelFollower" },
+      "description": "Deterministic channelId_userId follow records"
+    },
+    "/series/{seriesId}": {
+      "schema": { "$ref": "#/entities/Series" },
+      "description": "Drama series catalog"
+    },
+    "/episodes/{episodeId}": {
+      "schema": { "$ref": "#/entities/Episode" },
+      "description": "Episodes catalog"
+    },
+    "/series_hearts/{heartId}": {
+      "schema": { "$ref": "#/entities/HeartReaction" },
+      "description": "Deterministic seriesId_userId heart records"
+    },
+    "/episode_hearts/{heartId}": {
+      "schema": { "$ref": "#/entities/HeartReaction" },
+      "description": "Deterministic episodeId_userId heart records"
+    },
+    "/topup_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/TopUpRequest" },
+      "description": "YUAN top-up payment verification requests"
+    },
+    "/wallet_transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Immutable financial ledger for top-ups, pay-per-view deductions, and compensations"
+    }
+  }
+}

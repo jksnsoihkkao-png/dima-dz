@@ -1,0 +1,6 @@
+{
+  "name": "DRAMA AI",
+  "description": "منصة سينمائية لمشاهدة المسلسلات والحلقات العمودية، قنوات المبدعين، والعملة الافتراضية YUAN",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

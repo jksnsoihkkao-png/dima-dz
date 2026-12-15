@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Postal Blue Rounded Container -->
+    <path
+        android:fillColor="#0E2E68"
+        android:pathData="M10,4H38C41.31,4 44,6.69 44,10V38C44,41.31 41.31,44 38,44H10C6.69,44 4,41.31 4,38V10C4,6.69 6.69,4 10,4Z" />
+    <!-- Gold Rim -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F6C945"
+        android:strokeWidth="1.8"
+        android:pathData="M10,5H38C40.76,5 43,7.24 43,10V38C43,40.76 40.76,43 38,43H10C7.24,43 5,40.76 5,38V10C5,7.24 7.24,5 10,5Z" />
+    <!-- Smartphone Body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.14"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.8"
+        android:pathData="M17,11C17,9.9 17.9,9 19,9H29C30.1,9 31,9.9 31,11V37C31,38.1 30.1,39 29,39H19C17.9,39 17,38.1 17,37V11Z" />
+    <!-- Gold Transfer Arrow Emblem inside phone -->
+    <path
+        android:fillColor="#F6C945"
+        android:pathData="M24,15L30,22H26V29H22V22H18L24,15Z" />
+    <!-- Accent Base Bar -->
+    <path
+        android:fillColor="#F6C945"
+        android:pathData="M20,33H28V35.2H20V33Z" />
+</vector>

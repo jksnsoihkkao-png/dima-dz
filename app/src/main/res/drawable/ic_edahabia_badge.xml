@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Dark metallic card body -->
+    <path
+        android:fillColor="#1A1625"
+        android:pathData="M4,12C4,9.79 5.79,8 8,8H40C42.21,8 44,9.79 44,12V36C44,38.21 42.21,40 40,40H8C5.79,40 4,38.21 4,36V12Z" />
+    <!-- Gold border -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F6C945"
+        android:strokeWidth="2"
+        android:pathData="M5,12C5,10.34 6.34,9 8,9H40C41.66,9 43,10.34 43,12V36C43,37.66 41.66,39 40,39H8C6.34,39 5,37.66 5,36V12Z" />
+    <!-- Gold diagonal ribbon -->
+    <path
+        android:fillColor="#F6C945"
+        android:fillAlpha="0.22"
+        android:pathData="M24,9H40C41.66,9 43,10.34 43,12V28L24,9Z" />
+    <!-- EMV Smart Chip -->
+    <path
+        android:fillColor="#F6C945"
+        android:pathData="M10,18C10,16.9 10.9,16 12,16H19C20.1,16 21,16.9 21,18V24C21,25.1 20.1,26 19,26H12C10.9,26 10,25.1 10,24V18Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#1A1625"
+        android:strokeWidth="1.2"
+        android:pathData="M10,21H21M15.5,16V26" />
+    <!-- Contactless NFC Waves -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F6C945"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:pathData="M30,19.5C31.2,20.7 31.2,22.3 30,23.5M33,17.5C35.2,19.7 35.2,23.3 33,25.5M36,15.5C39.2,18.7 39.2,24.3 36,27.5" />
+    <!-- Gold stripe bottom -->
+    <path
+        android:fillColor="#F6C945"
+        android:pathData="M10,32H28V34.5H10V32Z" />
+    <path
+        android:fillColor="#9B5CFF"
+        android:pathData="M31,32H38V34.5H31V32Z" />
+</vector>
